@@ -1,15 +1,7 @@
 import type { Config } from "tailwindcss";
 
-const config = {
+const config: Config = {
   darkMode: ["class"],
-  content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
-    "./constants/**/*.{ts,tsx}",
-  ],
-  prefix: "",
   theme: {
     container: {
       center: true,
@@ -20,10 +12,11 @@ const config = {
     },
     extend: {
       colors: {
-        fill: {
-          1: "rgba(255, 255, 255, 0.10)",
-        },
+        fill: { 1: "rgba(255, 255, 255, 0.10)" },
+
+        // Primary gradient blue
         bankGradient: "#0179FE",
+
         indigo: {
           500: "#6172F3",
           700: "#3538CD",
@@ -52,13 +45,8 @@ const config = {
           700: "#175CD3",
           900: "#194185",
         },
-        sky: {
-          1: "#F3F9FF",
-        },
-        black: {
-          1: "#00214F",
-          2: "#344054",
-        },
+        sky: { 1: "#F3F9FF" },
+        black: { 1: "#00214F", 2: "#344054" },
         gray: {
           25: "#FCFCFD",
           200: "#EAECF0",
@@ -69,12 +57,14 @@ const config = {
           900: "#101828",
         },
       },
+
       backgroundImage: {
         "bank-gradient": "linear-gradient(90deg, #0179FE 0%, #4893FF 100%)",
         "gradient-mesh": "url('/icons/gradient-mesh.svg')",
         "bank-green-gradient":
           "linear-gradient(90deg, #01797A 0%, #489399 100%)",
       },
+
       boxShadow: {
         form: "0px 1px 2px 0px rgba(16, 24, 40, 0.05)",
         chart:
@@ -83,10 +73,12 @@ const config = {
           "0px 12px 16px -4px rgba(16, 24, 40, 0.08), 0px 4px 6px -2px rgba(16, 24, 40, 0.03)",
         creditCard: "8px 10px 16px 0px rgba(0, 0, 0, 0.05)",
       },
+
       fontFamily: {
         inter: "var(--font-inter)",
         "ibm-plex-serif": "var(--font-ibm-plex-serif)",
       },
+
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -97,13 +89,18 @@ const config = {
           to: { height: "0" },
         },
       },
+
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-} satisfies Config;
+
+  // ✅ Tailwind v4 does NOT need "content" or legacy plugins here.
+  // Everything is automatically scanned by Turbopack + PostCSS.
+
+  plugins: [],
+};
 
 export default config;
